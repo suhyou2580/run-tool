@@ -60,21 +60,32 @@ native sources** (see §4).
 
 ### Getting the wrapper back
 
+The wrapper jar is included in this repository, so this is only needed if it is
+missing.
+
 ```powershell
-cd third-party\locationspoofer
+cd third-party\locationspoofer-4.0.2
 gradle wrapper --gradle-version 8.7    # regenerates gradle\wrapper\gradle-wrapper.jar
-.\gradlew.bat assembleDebug
 ```
 
-Then point the build at the SDK:
+Then build **release**, not debug:
 
 ```powershell
 $env:ANDROID_HOME = "C:\Users\<you>\AppData\Local\Android\Sdk"
 # or write sdk.dir= into local.properties
+.\gradlew.bat assembleRelease
 ```
 
-Output: `app\build\outputs\apk\debug\app-debug.apk`
-(package `com.lili679280.locationspoofer`, version 4.0.2).
+> **Use `assembleRelease`.** A debug build is signed with the debug keystore, and
+> AMap keys are bound to the signing SHA1 — so a key registered against your release
+> certificate will make the debug build show a **black map**. See
+> [../README.md](../README.md) §1.
+
+Release builds need a `keystore.properties` at the repo root; without it the signing
+step fails. See [../README.md](../README.md) §3.
+
+Output: `app\build\outputs\apk\release\` — application id
+`com.lili679280.locationspoofer`, version 4.0.2, ABI `arm64-v8a` + `armeabi-v7a`.
 
 ### If you only want to read the code
 

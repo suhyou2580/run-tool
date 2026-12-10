@@ -258,8 +258,15 @@ Two source trees, deliberately both present:
 | `third-party/locationspoofer-4.0.2/` | 4.0.2 (`com.lili679280.locationspoofer`) | A public fork of the same project, kept as a modular reference implementation (six modules, 47 files under `xposed/hooks/`). |
 
 They are different project lines, not copies. Building the 4.0.2 tree installs a
-**separate app** — it does not upgrade the 1.35.1 build. Provenance, licence and
-build requirements: ([1.35.1](third-party/locationspoofer-1.35/SOURCE.md),
+**separate app** — it does not upgrade the 1.35.1 build.
+
+> **Before you build either one, read [third-party/README.md](third-party/README.md).**
+> Two things bite every fresh clone: the map is **black without your own AMap key**
+> (keys are bound to both the package name *and* the signing SHA1, so a 1.35 key
+> cannot work in 4.0.2), and the built APK is **arm64-only** — it will not install
+> on an x86_64 emulator even though the hook module in this repo runs there fine.
+
+Provenance, licence and build requirements: ([1.35.1](third-party/locationspoofer-1.35/SOURCE.md),
 [4.0.2](third-party/locationspoofer-4.0.2/SOURCE.md),
 [build notes](third-party/locationspoofer-4.0.2/BUILD-NOTES.md)).
 

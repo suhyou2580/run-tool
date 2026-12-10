@@ -12,6 +12,7 @@ sdk/
 # ---- third-party binaries and build output ----
 *.zip
 *.jar
+!third-party/**/gradle-wrapper.jar
 *.apk
 *.dex
 *.class
