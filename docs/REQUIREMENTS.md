@@ -41,11 +41,15 @@ adb shell getprop ro.build.version.sdk     # 35 on the verified setup
 adb shell getprop ro.product.cpu.abi       # x86_64
 ```
 
-### Before you boot it: Hyper-V mode breaks arm64 translation
+### Only if an arm64 app crash-loops: Hyper-V breaks translation
 
-Windows with **Hyper-V / VBS enabled** (`HypervisorPresent=True`) puts MuMu into a
-different native-loading mode, and on the **Android 15 image** its `libnb` ARM
-translation may simply refuse an app. This has been observed against Alipay itself:
+**The Android 15 image described above is the verified default and it works.** This
+section is a troubleshooting note for one specific failure — it is **not** a reason
+to run Android 12 instead, and it is not the common case. If your apps launch
+normally, skip it.
+
+Symptoms appear as a crash loop with a JNI symbol failure in an arm64-only app. Seen
+against Alipay itself:
 
 ```
 UnsatisfiedLinkError: No implementation found for void
@@ -69,10 +73,12 @@ crash-loops; nothing in this repository is involved.
 If you hit that symptom:
 
 1. **Turn Hyper-V off** (or use a MuMu instance created with `hyperv_enabled=false`)
-   and re-check — this is the first thing to rule out.
-2. Failing that, create a **MuMu Android 12 instance** and install the whole stack
-   there; the A12 image ships the extra translation components that the A15 image
-   omits (`libhp12_x86*.so`, a complete `abi-select` list).
+   and re-check — this is the first thing to rule out, and usually enough.
+2. **Last resort:** create a MuMu **Android 12** instance and install the whole stack
+   there. The A12 image ships extra translation components that the A15 image omits
+   (`libhp12_x86*.so`, a complete `abi-select` list). This is a workaround for a
+   specific host configuration, **not an upgrade path** — the A15 image is what this
+   project was verified on, and it works everywhere the translation layer cooperates.
 3. If neither works, try LDPlayer 9 / BlueStacks 5.
 
 Check the state before blaming anything else:
