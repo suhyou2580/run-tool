@@ -47,7 +47,7 @@ reference implementation of the technique, not as a build of the APK.
 
 This subdirectory is GPL-3.0. The rest of this repository is MIT. They are kept
 separate on purpose: GPL-3.0 obligations apply to everything under
-`third-party/locationspoofer/`, and to nothing outside it. Do not copy code from
+`third-party/locationspoofer-4.0.2/`, and to nothing outside it. Do not copy code from
 here into the MIT-licensed parts of this repo unless you intend the result to be
 GPL-3.0 as well.
 

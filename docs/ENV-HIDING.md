@@ -10,7 +10,7 @@ to make a login fail with a misleading "连接失败，请确认网络设置" (m
 [FINDINGS.md](FINDINGS.md) §4 — the network was healthy, six TLS sockets
 established, and the server still refused).
 
-The tool in `third-party/locationspoofer/` does **not** cover this layer. Its
+The tool in `third-party/locationspoofer-4.0.2/` does **not** cover this layer. Its
 `AntiDetectionHooker.kt` hides the *use* of mock location (AppOps answers,
 `Settings.Secure.mock_location`, `checkPermission`); it never hides its own
 package name. That gap is what this document fills.
@@ -276,5 +276,5 @@ flagged account clean, and it does not fix a session that already failed.
 ## See also
 
 - [`FINDINGS.md`](FINDINGS.md) §4 — what the native risk control actually did
-- [`../third-party/locationspoofer/SOURCE.md`](../third-party/locationspoofer/SOURCE.md) — the reference implementation of the layer *below* this one (hiding the use of mock location)
+- [`../third-party/locationspoofer-4.0.2/SOURCE.md`](../third-party/locationspoofer-4.0.2/SOURCE.md) — the reference implementation of the layer *below* this one (hiding the use of mock location)
 - [`MULTIUSER.md`](MULTIUSER.md) — scopes inside cloned profiles, a different kind of "invisible"

@@ -19,12 +19,12 @@ Verified match: `build.gradle.kts` declares
 `adb shell dumpsys package com.suseoaa.locationspoofer.fork` reports
 `versionName=1.35.1 versionCode=50`. Same package, same version.
 
-## Relationship to `../locationspoofer/` (4.0.2)
+## Relationship to `../locationspoofer-4.0.2/` (4.0.2)
 
 Both directories exist on purpose. They are **different project lines**, not two
 copies of one thing.
 
-| | `locationspoofer-1.35/` (this one) | `../locationspoofer/` |
+| | `locationspoofer-1.35/` (this one) | `../locationspoofer-4.0.2/` |
 | --- | --- | --- |
 | Version | **1.35.1** | 4.0.2 |
 | Application id | **`com.suseoaa.locationspoofer.fork`** | `com.lili679280.locationspoofer` |
@@ -75,7 +75,7 @@ set at runtime through settings — no real credential is committed.
 ## Building it
 
 Same requirements as the 4.0.2 tree (JDK 17+, SDK 35, Gradle 8.x) — see
-[../locationspoofer/BUILD-NOTES.md](../locationspoofer/BUILD-NOTES.md) §1.
+[../locationspoofer-4.0.2/BUILD-NOTES.md](../locationspoofer-4.0.2/BUILD-NOTES.md) §1.
 
 Before building, create `keystore.properties` and a keystore, or the release build
 fails at the signing step:

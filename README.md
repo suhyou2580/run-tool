@@ -12,6 +12,13 @@ The gate does not come from Android. It comes from Alipay's own pedometer SDK, a
 > records, circumvent assessments, or deceive any platform. Read it before using
 > anything here.
 
+> **Looking for the location spoofer installed on the device?** Go straight to
+> [`third-party/locationspoofer-1.35/`](third-party/locationspoofer-1.35/SOURCE.md)
+> — version 1.35.1, package `com.suseoaa.locationspoofer.fork`. The sibling
+> [`locationspoofer-4.0.2/`](third-party/locationspoofer-4.0.2/SOURCE.md) is a
+> different project line with a different package name; building it installs a
+> *second* app rather than upgrading.
+
 ---
 
 ## Before anything else — download the emulator
@@ -248,13 +255,13 @@ Two source trees, deliberately both present:
 | Directory | Version | What it is |
 | --- | --- | --- |
 | **`third-party/locationspoofer-1.35/`** | **1.35.1** (`com.suseoaa.locationspoofer.fork`) | **The build actually installed on the device** — the original local build tree, verified against `dumpsys package` (versionName 1.35.1, versionCode 50). Single module, 63 Kotlin files, one 278 KB `LocationHooker.kt`. |
-| `third-party/locationspoofer/` | 4.0.2 (`com.lili679280.locationspoofer`) | A public fork of the same project, kept as a modular reference implementation (six modules, 47 files under `xposed/hooks/`). |
+| `third-party/locationspoofer-4.0.2/` | 4.0.2 (`com.lili679280.locationspoofer`) | A public fork of the same project, kept as a modular reference implementation (six modules, 47 files under `xposed/hooks/`). |
 
 They are different project lines, not copies. Building the 4.0.2 tree installs a
 **separate app** — it does not upgrade the 1.35.1 build. Provenance, licence and
 build requirements: ([1.35.1](third-party/locationspoofer-1.35/SOURCE.md),
-[4.0.2](third-party/locationspoofer/SOURCE.md),
-[build notes](third-party/locationspoofer/BUILD-NOTES.md)).
+[4.0.2](third-party/locationspoofer-4.0.2/SOURCE.md),
+[build notes](third-party/locationspoofer-4.0.2/BUILD-NOTES.md)).
 
 **The GPL-3.0 licence applies only to those two directories.** Everything else here
 is MIT — do not copy code across that boundary unless you mean the result to be
@@ -300,7 +307,7 @@ commands quoted there; none of those commands depend on the removed images.
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party material under
-`third-party/locationspoofer/` is GPL-3.0.
+`third-party/locationspoofer-4.0.2/` is GPL-3.0.
 
 ## Disclaimer
 

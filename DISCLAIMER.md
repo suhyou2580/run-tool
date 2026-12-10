@@ -27,7 +27,7 @@ or deployment is for the user alone to assess.
 This repository may contain code from, or derived from, third-party open-source
 projects; those parts remain governed by their respective open-source licences —
 see [LICENSE](LICENSE) and
-[third-party/locationspoofer/SOURCE.md](third-party/locationspoofer/SOURCE.md).
+[third-party/locationspoofer-4.0.2/SOURCE.md](third-party/locationspoofer-4.0.2/SOURCE.md).
 
 **Please note:** the public release of this project does not mean the authors
 encourage or authorise any behaviour that violates laws and regulations, platform
