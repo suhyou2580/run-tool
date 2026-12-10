@@ -103,8 +103,29 @@ adb shell sh /data/adb/lspd/cli status
 
 | | |
 | --- | --- |
-| Verified with | LocationSpoofer 1.35.1 (`com.suseoaa.locationspoofer.fork`) |
+| Verified with | **LocationSpoofer 1.35.1** (`com.suseoaa.locationspoofer.fork`) |
+| Source in this repo | [`third-party/locationspoofer-1.35/`](../third-party/locationspoofer-1.35/SOURCE.md) |
 | Why | only needed if the workout must follow a specific route. The fitness-permission fix does not depend on it. |
+
+**Three requirements that differ from everything else on this page:**
+
+1. **Root must be granted to the app itself**, per app, in the root manager
+   (KernelSU / APatch / Magisk). Without that grant the UI works, the map may render,
+   and **nothing is spoofed — with no error shown**.
+2. **It needs its own AMap key**, registered against the package name *and* the
+   signing certificate SHA1. A key belonging to another build answers
+   `INVALID_USER_SCODE` and the map stays black.
+3. **Its APK is `arm64-v8a` only.** On the x86_64 MuMu instance described in A1, the
+   **map panel is black** — the AMap/Baidu native libraries cannot be mapped in — but
+   **location injection still works**, because that is a Java-level hook inside
+   `system_server`. Measured: `/proc/<pid>/maps` contains no `amap`/`baidu` entry,
+   while `[PUSH] Native(GCJ-02 …)` targeting
+   `com.android.server.location.gnss.GnssLocationProvider` runs continuously with
+   `native=1`.
+
+So the same x86_64 emulator runs this app at full effect **with a black map panel** —
+enter coordinates as text instead of clicking the map. Full detail:
+[third-party/README.md](../third-party/README.md).
 
 ---
 
