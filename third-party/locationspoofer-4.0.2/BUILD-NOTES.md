@@ -166,30 +166,88 @@ handles this; verify the datum before blaming the hook.
 
 ---
 
-## 4. Architecture: no native code, so no ABI constraint
+## 4. Architecture: the APK is arm64, and an x86_64 emulator cannot run it
 
-| | |
+**Correction.** An earlier version of this section claimed this tree had "no native
+code, therefore no ABI constraint". That was wrong, and it was wrong in a way that
+wasted a debugging session. Counting `.so` files *in the source tree* gives zero,
+but the build pulls in AARs that carry native libraries:
+
+| Dependency | Coordinates | Brings |
+| --- | --- | --- |
+| `libs.amap.map` | `com.amap.api:3dmap:10.0.600` | `libAMapSDK_MAP_*.so` |
+| `libs.baidu.map` | `com.baidu.lbsyun:BaiduMapSDK_Map:8.2.0` | `libBaiduMapSDK_*.so` |
+| `libs.google.maps` | `com.google.android.gms:play-services-maps:20.0.0` | (no native) |
+
+So the built APK is **native and architecture-bound**, exactly like the 1.35 tree.
+`app/build.gradle.kts` pins it:
+
+```kotlin
+splits { abi { include("arm64-v8a", "armeabi-v7a") } }   // 4.0.2
+splits { abi { include("arm64-v8a") } }                  // 1.35
+```
+
+Neither includes `x86_64`, and **the AARs ship no `x86_64` slices to include**.
+
+### Measured on an x86_64 MuMu instance
+
+The device *advertises* arm64 and the advertisement is misleading:
+
+```
+ro.dalvik.vm.native.bridge = libnb.so             ← a NativeBridge is configured
+ro.dalvik.vm.isa.arm64     = x86_64               ← arm64 declared as translated
+ro.product.cpu.abilist     = x86_64,arm64-v8a,x86 ← a claim, not a capability
+/system/lib64/arm64        = 372 files            ← the directory exists
+```
+
+Two installation modes, both fail:
+
+| Mode | Failure |
 | --- | --- |
-| Native libraries (`.so`) shipped | **0** |
-| `abiFilters` in `app/build.gradle.kts` | `arm64-v8a`, `armeabi-v7a` |
-| `externalNativeBuild` / NDK usage | none |
+| `extractNativeLibs=false` (default for modern AGP) | `dlopen ".../base.apk!/lib/arm64-v8a/libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` |
+| extracted (`lib/` unpacked on disk) | the library loads, but JNI registration fails: `No implementation found for ... JNITools.initClass(...)` |
 
-Because there is not a single native library, the APK is pure dex. It runs wherever
-ART runs:
+The reason is in MuMu's own log:
 
-- **`x86_64` emulator (MuMu / LDPlayer / BlueStacks)** — works. The `abiFilters`
-  entries are declarations, not requirements; with no `.so` to match, there is
-  nothing for them to filter out.
-- **`arm64-v8a` real device** — works, and this is the primary target.
-- **32-bit `armeabi-v7a`** — works in principle; untested here.
+```
+TranslateGameManager: supportTranslateReally=false
+```
 
-So x86 in this repository's own documentation (`docs/REQUIREMENTS.md` pins
-Android 15 / x86_64 MuMu) is a statement about **where this was verified**, not a
-restriction of the app. A reader on an arm64 phone can build and run the same APK.
+`libnb` is a **game-oriented** translation layer. It applies to a whitelist of
+games; arbitrary third-party apps are never translated. `abilist` listing
+`arm64-v8a` is a declaration this app does not benefit from.
 
-One caveat that does not come from the app: **the target app** may itself have
-native libraries, and *its* ABI set is what matters for whether the target runs on
-your device. The module's own ABI set is irrelevant.
+**Consequence: on an x86_64 MuMu instance neither tree can render a map.** The
+engine never initialises, so the AMap key is never consulted. A black map here is
+not a key problem, not a code problem, and not fixable by editing `abiFilters` —
+there is no `x86_64` slice to filter *to*.
+
+### What actually works
+
+| Environment | Map renders? |
+| --- | --- |
+| arm64 phone | **yes** |
+| arm64 emulator instance (if the host can run one) | **yes** |
+| x86_64 MuMu / LDPlayer / BlueStacks | **no** — the map SDKs cannot load |
+| x86_64 with `x86_64` added to `splits` | **no** — the AARs contain no such slice |
+
+On an x86_64 host the only real route is to drop the map dependency and drive the
+spoofer by coordinates instead of picking points off a map. That is a code change,
+not a configuration change.
+
+### Two independent layers, in the right order
+
+Both are required, and the earlier version of this document had them backwards:
+
+1. **Native libraries must load** — architecture. Fails first on x86_64 and no key
+   compensates.
+2. **The AMap key must be valid** — see [../README.md](../README.md) §1. Keys bind
+   to package name *and* signing SHA1; this build's debug certificate is
+   `28:57:07:CB:D5:4E:49:69:D6:66:20:61:69:CB:14:21:7C:5B:5A:85`, and a key
+   registered against any other SHA1 answers `INVALID_USER_SCODE`.
+
+Listing the key first was the mistake: on this emulator the engine never starts, so
+the key is never reached.
 
 ---
 

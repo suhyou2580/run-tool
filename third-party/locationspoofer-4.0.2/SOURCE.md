@@ -27,7 +27,7 @@ LocationSpoofer 3.0.0".
 | Namespace | `com.vincenthzr.locationspoofer` |
 | Application id | `com.lili679280.locationspoofer` |
 | Language | Kotlin (243 files, 0 Java) |
-| Native libraries | **none** — pure dex, therefore no ABI restriction (see BUILD-NOTES §4) |
+| Native libraries | **none in the source tree** — but `libs.amap.map` (`com.amap.api:3dmap:10.0.600`) and `libs.baidu.map` are AARs that carry arm64 `.so` files, so the **built APK is arm64-bound** (see BUILD-NOTES §4) |
 | Maps hooked | AMap/高德 (81 refs), Baidu (62), Tencent (46) |
 | Root required | **yes** — KernelSU / APatch / Magisk (see BUILD-NOTES §2) |
 | Licence | **GPL-3.0** — see `LICENSE` in this directory |

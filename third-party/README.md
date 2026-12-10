@@ -90,7 +90,7 @@ settings screen is what the map needs.
 
 ---
 
-## 2. The built APK is arm64 — it will not install on an x86_64 emulator
+## 2. The APK is arm64, and an x86_64 emulator cannot load its native libraries
 
 ```kotlin
 // locationspoofer-4.0.2/app/build.gradle.kts  (top level, applies to debug AND release)
@@ -100,34 +100,71 @@ splits { abi { isEnable = true; reset(); include("arm64-v8a", "armeabi-v7a"); is
 splits { abi { isEnable = true; reset(); include("arm64-v8a"); isUniversalApk = false } }
 ```
 
-**Neither includes `x86_64`.** This is deliberate — the AMap and Baidu SDKs are
-native and the release builds target phones.
+**Neither includes `x86_64`**, and this is not a setting you can flip: the AMap and
+Baidu SDKs arrive as AARs (`com.amap.api:3dmap:10.0.600`,
+`com.baidu.lbsyun:BaiduMapSDK_Map:8.2.0`) that contain **only arm64 slices**. Both
+trees build a native, architecture-bound APK — the 4.0.2 tree included, despite
+having no `.so` files in its source.
 
-That collides with this repository's own setup guide, which pins a **MuMu x86_64**
-instance (`docs/REQUIREMENTS.md`: Android 15 / SDK 35 / x86_64). Two different
-things are being described and they were not reconciled:
+> **Correction to an earlier version of this page:** it claimed 4.0.2 was pure dex
+> and would run on x86_64. That was wrong. Counting `.so` in the source tree misses
+> the AARs.
 
-- `docs/REQUIREMENTS.md` and `docs/DEPLOYMENT.md` describe the **hook module**
-  (FitRelief), which is pure dex and genuinely runs on x86_64.
-- These two apps are **native and arm64**, so they need an **arm64** device or an
-  arm64 emulator instance.
+### Why an x86_64 MuMu cannot simply translate it
 
-Read it as: the FitRelief half of this repository is architecture-agnostic; the
-LocationSpoofer half is not.
+The device advertises arm64 support, and the advertisement is misleading:
 
-### If you specifically need it on x86_64
-
-```kotlin
-// app/build.gradle.kts
-splits { abi { include("arm64-v8a", "x86_64") } }   // or drop `splits` entirely
+```
+ro.dalvik.vm.native.bridge = libnb.so             ← a NativeBridge is configured
+ro.dalvik.vm.isa.arm64     = x86_64               ← arm64 declared as translated
+ro.product.cpu.abilist     = x86_64,arm64-v8a,x86 ← a claim, not a capability
+/system/lib64/arm64        = 372 files            ← the directory exists
 ```
 
-Whether that succeeds depends on the AARs: if `libs.amap.map` ships no `x86_64`
-slice, Gradle produces an APK whose native libs are incomplete and the map will
-crash rather than render. Check before spending time:
+Measured, both installation modes fail:
+
+| Mode | Failure |
+| --- | --- |
+| `extractNativeLibs=false` | `dlopen ".../base.apk!/lib/arm64-v8a/libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` |
+| extracted (`lib/` on disk) | library loads, but JNI registration fails: `No implementation found for ... JNITools.initClass(...)` |
+
+MuMu's own log explains why:
+
+```
+TranslateGameManager: supportTranslateReally=false
+```
+
+`libnb` is a **game-oriented** translation layer, applied to a whitelist of games.
+Arbitrary third-party apps are never translated. `abilist` listing `arm64-v8a` is a
+declaration this app does not benefit from.
+
+**So on an x86_64 MuMu instance neither tree can render a map.** The engine never
+initialises — the AMap key is never consulted, and a black map here is *not* a key
+problem.
+
+### Which environment actually works
+
+| Environment | Map renders? |
+| --- | --- |
+| arm64 phone | **yes** |
+| arm64 emulator instance | **yes** |
+| x86_64 MuMu / LDPlayer / BlueStacks | **no** — native map SDKs cannot load |
+| x86_64 with `x86_64` added to `splits` | **no** — the AARs contain no such slice |
+
+On an x86_64-only host the only real route is to drop the map dependency and drive
+the spoofer by coordinates instead of picking points off a map — a code change, not
+a configuration change.
+
+### Reconciling with the rest of this repo
+
+`docs/REQUIREMENTS.md` pins an **x86_64 MuMu** instance. That guide describes the
+**hook module** (FitRelief), which is genuinely pure dex and runs there fine. The
+LocationSpoofer half is native and needs arm64. The two halves have different
+architecture requirements and should be set up on different environments.
+
+What is left in `lib/` after a build tells you the truth faster than the config:
 
 ```powershell
-# after a build, list what actually landed in the APK
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::OpenRead("app\build\outputs\apk\release\app-arm64-v8a-release.apk").Entries |
   Where-Object { $_.FullName -like "lib/*" } | Select-Object FullName

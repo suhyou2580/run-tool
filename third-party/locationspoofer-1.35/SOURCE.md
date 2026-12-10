@@ -93,8 +93,9 @@ For a rebuild of this source, a fresh key plus `adb uninstall` is the clean rout
 
 ## On the maps
 
-This build **bundles the map SDKs as native libraries**, unlike the 4.0.2 tree
-which has none. From the installed APK:
+This build **bundles the map SDKs as native libraries**, and so does the 4.0.2 tree
+— its `libs.amap.map` / `libs.baidu.map` are AARs carrying the same kind of arm64
+`.so` files. Neither tree is architecture-independent. From the installed APK:
 
 ```
 lib/arm64-v8a/libAMapSDK_MAP_v10_0_600.so      19.5 MB   ← 高德, the default
@@ -110,6 +111,7 @@ That is why the installed APK is 50.8 MB while the source tree is 1.19 MB, and w
 x86_64 slices, so this particular APK cannot run on an x86_64 emulator regardless of
 what the module code could do.
 
-If you need it on an x86_64 emulator, the app-level code is dex and portable, but
-the map SDKs are not — the practical route is the 4.0.2 tree, which has no native
-libraries.
+If you need it on an x86_64 emulator, **there is no route.** Both trees carry
+arm64-only map SDKs, and MuMu's NativeBridge does not translate third-party apps
+(`TranslateGameManager: supportTranslateReally=false`). Measured evidence:
+[../README.md](../README.md) §2.
