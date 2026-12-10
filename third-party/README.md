@@ -90,7 +90,43 @@ settings screen is what the map needs.
 
 ---
 
-## 2. The APK is arm64, and an x86_64 emulator cannot load its native libraries
+## 2. Two independent capabilities: the map needs native code, location injection does not
+
+**This distinction is the whole answer to "why does mine work".**
+
+| Capability | Implementation | Needs native `.so`? | On x86_64 MuMu |
+| --- | --- | --- | --- |
+| **Location injection** | Xposed hook on `system_server`'s `GnssLocationProvider` (Java) | **no** | **works** |
+| Map rendering | AMap / Baidu `TextureMapView` | **yes** | **black** |
+
+The app can be fully functional while its map is black. Measured on the running
+1.35.1 process on an x86_64 MuMu instance:
+
+```
+# the map libraries are not mapped into the process at all
+cat /proc/<pid>/maps | grep -iE 'amap|baidu'        ->  (empty)
+
+# but injection is running continuously
+logcat | grep -c 'LocationSpoofer.*\[PUSH\] Native' ->  98
+logcat | grep 'POLLER'                              ->  native=1 amap=0 baidu=0 tencent=0
+```
+
+`native=1` means the **system-level** hook is live; `amap=0 baidu=0 tencent=0` means
+no map SDK hook ever fired. The `[PUSH]` lines name the target explicitly:
+
+```
+[PUSH] Native(GCJ-02 lat=26.56967... lng=101.72489...):
+       com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda22
+```
+
+That is a hook inside `system_server`, not inside a map view. Which is why an
+x86_64 host can run the spoofer at full effect with a black map panel — you pick
+coordinates by text/lat-lng instead of clicking the map.
+
+**So a black map on x86_64 is a UI limitation, not a functional one.** Do not
+confuse the two, and do not conclude the app is unusable from the map alone.
+
+### Why the map is black: native slices, and a NativeBridge that refuses
 
 ```kotlin
 // locationspoofer-4.0.2/app/build.gradle.kts  (top level, applies to debug AND release)
@@ -102,15 +138,14 @@ splits { abi { isEnable = true; reset(); include("arm64-v8a"); isUniversalApk = 
 
 **Neither includes `x86_64`**, and this is not a setting you can flip: the AMap and
 Baidu SDKs arrive as AARs (`com.amap.api:3dmap:10.0.600`,
-`com.baidu.lbsyun:BaiduMapSDK_Map:8.2.0`) that contain **only arm64 slices**. Both
+`com.baidu.lbsyun:BaiduMapSDK_Map:8.2.0`) containing **only arm64 slices**. Both
 trees build a native, architecture-bound APK — the 4.0.2 tree included, despite
 having no `.so` files in its source.
 
-> **Correction to an earlier version of this page:** it claimed 4.0.2 was pure dex
-> and would run on x86_64. That was wrong. Counting `.so` in the source tree misses
-> the AARs.
-
-### Why an x86_64 MuMu cannot simply translate it
+> **Corrections to earlier versions of this page.** It first claimed 4.0.2 was pure
+> dex and would run on x86_64 (wrong — counting `.so` in the source misses the
+> AARs). It then claimed neither tree could run on x86_64 at all (also wrong — only
+> the map needs native code; injection runs fine).
 
 The device advertises arm64 support, and the advertisement is misleading:
 
@@ -121,46 +156,43 @@ ro.product.cpu.abilist     = x86_64,arm64-v8a,x86 ← a claim, not a capability
 /system/lib64/arm64        = 372 files            ← the directory exists
 ```
 
-Measured, both installation modes fail:
+And MuMu's own log says why third-party apps do not benefit:
+
+```
+TranslateGameManager: onAppLaunch: packageName = com.suseoaa.locationspoofer.fork,
+                      hasPackageLaunchedBefore = false,
+                      supportTranslateReally = false, isLocalTranslateEnabled = false
+```
+
+`libnb` translates a whitelist of **games**. So the arm64 map libraries are never
+mapped in, and `TextureMapView` has nothing to render into.
+
+Measured, both installation modes fail for the map libraries specifically:
 
 | Mode | Failure |
 | --- | --- |
-| `extractNativeLibs=false` | `dlopen ".../base.apk!/lib/arm64-v8a/libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` |
+| `extractNativeLibs=false` | `dlopen ".../libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` |
 | extracted (`lib/` on disk) | library loads, but JNI registration fails: `No implementation found for ... JNITools.initClass(...)` |
 
-MuMu's own log explains why:
+### What this means per environment
 
-```
-TranslateGameManager: supportTranslateReally=false
-```
+| Environment | Map | Location injection |
+| --- | --- | --- |
+| arm64 phone | **yes** | yes |
+| arm64 emulator instance | **yes** | yes |
+| **x86_64 MuMu / LDPlayer / BlueStacks** | **black** | **yes — this is the setup actually in use** |
+| x86_64 with `x86_64` added to `splits` | still black | yes |
 
-`libnb` is a **game-oriented** translation layer, applied to a whitelist of games.
-Arbitrary third-party apps are never translated. `abilist` listing `arm64-v8a` is a
-declaration this app does not benefit from.
-
-**So on an x86_64 MuMu instance neither tree can render a map.** The engine never
-initialises — the AMap key is never consulted, and a black map here is *not* a key
-problem.
-
-### Which environment actually works
-
-| Environment | Map renders? |
-| --- | --- |
-| arm64 phone | **yes** |
-| arm64 emulator instance | **yes** |
-| x86_64 MuMu / LDPlayer / BlueStacks | **no** — native map SDKs cannot load |
-| x86_64 with `x86_64` added to `splits` | **no** — the AARs contain no such slice |
-
-On an x86_64-only host the only real route is to drop the map dependency and drive
-the spoofer by coordinates instead of picking points off a map — a code change, not
-a configuration change.
+If you need a working map on x86_64 the only route is to drop the map dependency and
+drive the spoofer by coordinates — a code change, not a configuration change. If you
+only need the spoofing to work, x86_64 is fine and the map panel is cosmetic.
 
 ### Reconciling with the rest of this repo
 
 `docs/REQUIREMENTS.md` pins an **x86_64 MuMu** instance. That guide describes the
-**hook module** (FitRelief), which is genuinely pure dex and runs there fine. The
-LocationSpoofer half is native and needs arm64. The two halves have different
-architecture requirements and should be set up on different environments.
+**hook module** (FitRelief), which is pure dex and runs there fine. The
+LocationSpoofer half is native *only in its map UI*, so the same x86_64 host runs
+both — with LocationSpoofer's map panel black.
 
 What is left in `lib/` after a build tells you the truth faster than the config:
 
