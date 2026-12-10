@@ -478,7 +478,7 @@ enable/disable) without rebuilding. Options were considered:
 | socket on `127.0.0.1` | simple, but only one process can bind, and Alipay's clones race for it |
 | file in the app's data dir | survives restarts, works per-user, but needs correct ownership |
 
-**Why this approach, and not the alternatives.** The socket is convenient
+**Why this hook point, and not the alternatives.** The socket is convenient
 interactively; the file channel is what actually works reliably, because (a)
 several Alipay processes race for port 28600 and (b) inside a cloned profile the
 socket would be bound by whichever process won. Keeping both means the same syntax
