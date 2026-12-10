@@ -138,7 +138,10 @@ that caches or short-circuits would bypass M1.
 **Why this hook point.** Belt-and-braces. Costs three hooks, removes a whole
 category of "the SDK asked someone else" surprise.
 
-**What it changes / Side effects.** Same as M1.
+**What it changes.** Returns `PERMISSION_GRANTED` unconditionally.
+
+**Side effects.** Same as M1 — the app's own denied-permission handling becomes
+unreachable, and an app that polls twice and compares would see a constant answer.
 
 **Scope.** General Android technique.
 
@@ -475,9 +478,11 @@ enable/disable) without rebuilding. Options were considered:
 | socket on `127.0.0.1` | simple, but only one process can bind, and Alipay's clones race for it |
 | file in the app's data dir | survives restarts, works per-user, but needs correct ownership |
 
-**Why both.** The socket is convenient interactively; the file channel is what
-actually works reliably, because (a) several Alipay processes race for port 28600
-and (b) inside a cloned profile the socket would be bound by whichever process won.
+**Why this approach, and not the alternatives.** The socket is convenient
+interactively; the file channel is what actually works reliably, because (a)
+several Alipay processes race for port 28600 and (b) inside a cloned profile the
+socket would be bound by whichever process won. Keeping both means the same syntax
+works whether or not a socket is available.
 
 **What it changes.** One line of text is read every second:
 
