@@ -144,10 +144,14 @@ docs/
   DEPLOYMENT.md             zero-to-working walkthrough, step by step with checks
   BUILDING.md               toolchain, exact commands, troubleshooting
   FINDINGS.md               everything learned, with evidence
+  ENV-HIDING.md             hiding an independent app from a target's package scan
   MULTIUSER.md              making modules work inside a cloned profile
   upstream/vector-1067.md   field report + workaround for Vector's multi-user scope drop
   zh/                       original Chinese operations manual (primary source)
-  evidence/                 the captures the findings rest on (screenshots + logs)
+  evidence/                 captures below (screenshots + logs, no personal data)
+
+third-party/
+  locationspoofer/          GPL-3.0 source snapshot of the location spoofer this setup runs
 ```
 
 ## Quick start
@@ -212,6 +216,23 @@ Nothing binary is committed. `tools/build.ps1` pulls the toolchain itself:
 - **Alipay's risk control is native.** `libsgmain` reads `/proc/self/maps`, `/proc/self/mounts` and scans for `su` binaries. Java-level hooks and `resetprop` do not reach that layer. Device-fingerprint spoofing alone did not get a fresh login through.
 - **Do not change the device fingerprint on a device that is already logged in.** Alipay binds its session to the device identity; flipping `ro.product.device` invalidates the session and escalates risk control.
 - **Cloned profiles need the module installed inside them too** — see [docs/MULTIUSER.md](docs/MULTIUSER.md).
+
+## Third-party source
+
+`third-party/locationspoofer/` is a **GPL-3.0** source snapshot of the location
+spoofer this setup runs (`com.suseoaa.locationspoofer.fork`, v1.35.1 on the
+device). Its publisher's repository is gone, and the upstream project has
+withdrawn its source (it now contains only a licence and two READMEs), so the
+snapshot is kept to preserve the technique. Provenance, licence and what the
+code does: [third-party/locationspoofer/SOURCE.md](third-party/locationspoofer/SOURCE.md).
+
+**The GPL-3.0 licence applies only to that directory.** Everything else here is
+MIT — do not copy code across that boundary unless you mean the result to be
+GPL-3.0 too.
+
+It is an independent app, not a module of this project, and notably **it does not
+hide its own package name** — it only hides the *use* of mock location. For the
+package-scan layer see [docs/ENV-HIDING.md](docs/ENV-HIDING.md).
 
 ## Chinese originals
 
