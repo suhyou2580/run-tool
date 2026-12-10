@@ -6,6 +6,11 @@ The gate does not come from Android. It comes from Alipay's own pedometer SDK, a
 
 > Everything here was derived by experiment against a live install (Alipay `com.eg.android.AlipayGphone` on Android 15 / SDK 35, MuMu emulator, KernelSU + Zygisk Next + Vector). No decompiled payload is redistributed; see [LICENSE](LICENSE).
 
+> **[Disclaimer · 免责声明](DISCLAIMER.md)** — research and education only. This is
+> **not** an authorisation to fabricate exercise records, circumvent assessments,
+> or deceive any platform. Read it before using anything here.
+> 本仓库仅用于软件开发学习、技术研究及授权环境下的兼容性测试。
+
 ---
 
 ## Before anything else — download the emulator
@@ -269,4 +274,14 @@ commands quoted there; none of those commands depend on the removed images.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Third-party material under
+`third-party/locationspoofer/` is GPL-3.0.
+
+## Disclaimer
+
+**[DISCLAIMER.md](DISCLAIMER.md)** — provided solely for software development
+study, technical research, analysis of Android system internals, and
+compatibility testing in authorised environments. It is not an authorisation for
+any real-world activity, assessment, or business process. Users are responsible
+for compliance with their local laws, the relevant platform's terms of service,
+and their institution's rules, and for the consequences of their own use.
