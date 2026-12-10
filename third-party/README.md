@@ -42,25 +42,52 @@ KernelSU / APatch / Magisk  →  find com.suseoaa.locationspoofer.fork  →  gra
 Without the grant the UI works, the map may render, and **nothing is spoofed**. No
 error appears.
 
-### 3. On x86_64 the map is black but the spoofing works
+### 3. It runs fine on x86_64 — verified on screen
 
-| Capability | Needs native `.so`? | x86_64 MuMu |
-| --- | --- | --- |
-| **Location injection** — Xposed hook on `system_server`'s `GnssLocationProvider` | **no** | **works** |
-| Map rendering — AMap / Baidu `TextureMapView` | **yes** | **black** |
+This app works on the same x86_64 MuMu instance as everything else. Verified by
+launching it and looking at it: the AMap panel renders normally (streets, place
+names, rivers, the 「高德地图」 logo), coordinates display, buttons respond.
 
-Measured on the running process: the map libraries are never mapped
-(`/proc/<pid>/maps` has no `amap`/`baidu`), while injection runs continuously
-(`logcat` shows `[PUSH] Native(GCJ-02 ...)` targeting
-`com.android.server.location.gnss.GnssLocationProvider`, with `native=1`).
+The map is drawn by **WebView**, not by the AMap native SDK. Measured on the running
+process:
 
-MuMu's `libnb` translates a whitelist of **games**
-(`TranslateGameManager: supportTranslateReally=false` for this app), so arm64 map
-libraries never load. Adding `x86_64` to `splits` does not help — the SDK AARs ship
-no such slice.
+```
+# the app process has Chromium's webview, not the map SDK
+grep -oE '/[^ ]*\.so' /proc/<pid>/maps | grep -i webview
+  libwebviewchromium_loader.so
+  libwebviewchromium_plat_support.so
 
-**Enter coordinates as text instead of clicking the map and the spoofer is fully
-functional on x86_64.**
+# and no map native library anywhere in the system
+for p in /proc/[0-9]*; do grep -qsE 'amap|baidu' $p/maps && echo $pid; done
+  (no output)
+```
+
+So the 19.5 MB `libAMapSDK_MAP_v10_0_600.so` inside the APK is **never loaded** — the
+map tiles come from the WebView path. That is why an `arm64-v8a`-only APK renders
+fine on an x86_64 host: the code that would need arm64 never runs.
+
+### What *does* fail: a rebuilt APK
+
+The installed build has `extractNativeLibs=false` and `primaryCpuAbi=arm64-v8a`, so
+its libraries are mapped straight out of the APK. A **rebuild** can differ — AGP
+version, `useLegacyPackaging`, or a different signing/install path change how the
+native libraries are packaged, and then the map SDK *does* get loaded and *does*
+fail:
+
+| Rebuild symptom | Meaning |
+| --- | --- |
+| `dlopen "...libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` | the library was actually loaded this time, and the host could not satisfy it |
+| `No implementation found for ... JNITools.initClass(...)` | library loaded after extracting, but JNI registration failed |
+
+That is a property of *that* build, not of the app. **The build that is installed
+works**; if you rebuild and hit those messages, the packaging changed and the native
+path is now being taken.
+
+> **Correction.** Earlier revisions of this page claimed the map panel was black on
+> x86_64 and that "the spoofing works while the map does not". Both were wrong — I
+> had inferred black-screen from `/proc/<pid>/maps` failing to show the map library,
+> without ever looking at the screen. The lack of the library is real; the conclusion
+> drawn from it was not.
 
 ---
 

@@ -39,13 +39,10 @@ equivalent emulator) is installed, rooted and running.
 LDPlayer 9 and BlueStacks 5 are documented as working too, but MuMu Player 12 is
 what was built and verified against (Android 15 / SDK 35 / x86_64).
 
-> **One exception to this setup.** The optional location spoofer in
-> [`third-party/locationspoofer-1.35/`](third-party/locationspoofer-1.35/SOURCE.md)
-> ships an **`arm64-v8a`-only APK**. On the x86_64 emulator described above its
-> **map panel renders black** — the AMap/Baidu native libraries cannot load — but its
-> **location injection still works**, because that is a Java hook inside
-> `system_server`. Enter coordinates as text instead of clicking the map. Details:
-> [third-party/README.md](third-party/README.md).
+The optional location spoofer in
+[`third-party/locationspoofer-1.35/`](third-party/locationspoofer-1.35/SOURCE.md)
+runs on the same x86_64 emulator — verified on screen, map included. See
+[third-party/README.md](third-party/README.md).
 
 | | |
 | --- | --- |

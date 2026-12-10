@@ -143,87 +143,57 @@ The engine selector falls back to whichever provider has a non-blank key.
 
 ---
 
-## 4. Architecture: the map needs native code, the spoofing does not
+## 4. Architecture: it runs on x86_64 — the map is a WebView
 
-**This is the most important section, and the easiest to get wrong.**
+**Verified by launching it and looking at the screen**: on the x86_64 MuMu instance
+the AMap panel renders normally — streets, place names, the 「高德地图」 logo,
+coordinates, working buttons.
 
-| Capability | Implementation | Needs native `.so`? | x86_64 MuMu |
-| --- | --- | --- | --- |
-| **Location injection** | Xposed hook on `system_server`'s `GnssLocationProvider` (Java) | **no** | **works** |
-| Map rendering | AMap / Baidu `TextureMapView` | **yes** | **black** |
-
-Measured on the running 1.35.1 process on an x86_64 MuMu instance:
+The map is drawn by **WebView**, not by the AMap native SDK:
 
 ```
-cat /proc/<pid>/maps | grep -iE 'amap|baidu'          ->  (empty: never mapped)
-logcat -c then reproduce, then:
-  grep -c 'LocationSpoofer.*\[PUSH\] Native'          ->  98
-  grep 'POLLER'                                       ->  native=1 amap=0 baidu=0 tencent=0
+# the app process has Chromium's webview, not the map SDK
+grep -oE '/[^ ]*\.so' /proc/<pid>/maps | grep -i webview
+  libwebviewchromium_loader.so
+  libwebviewchromium_plat_support.so
+
+# no process anywhere has an amap/baidu library mapped
+for p in /proc/[0-9]*; do grep -qsE 'amap|baidu' $p/maps && echo $pid; done
+  (no output)
 ```
 
-The `[PUSH]` lines name the target:
+So the 19.5 MB `libAMapSDK_MAP_v10_0_600.so` in the APK is **never loaded** — tiles
+come from the WebView path. That is why an `arm64-v8a`-only APK works on x86_64: the
+code that would require arm64 never runs.
+
+### What does fail: a rebuilt APK
+
+The installed build reports:
 
 ```
-[PUSH] Native(GCJ-02 lat=26.56967... lng=101.72489...):
-       com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda22
+extractNativeLibs = false      → libraries mapped straight out of the APK
+primaryCpuAbi     = arm64-v8a
+lib/arm64/        → empty      (nothing extracted, as expected)
 ```
 
-That is `system_server`, not a map view. `native=1` means the system hook is live;
-`amap=0` means no map SDK hook fired — which is expected, because the map library was
-never loaded.
+A rebuild can land differently — AGP version, `useLegacyPackaging`, signing or
+install path — and then the map SDK *is* loaded and *does* fail:
 
-**Conclusion: a black map on x86_64 is a UI limitation, not a functional one.** Enter
-coordinates as text instead of clicking the map and the spoofer works at full effect.
-
-### Why the map library never loads
-
-The APK is `arm64-v8a` only:
-
-```kotlin
-// app/build.gradle.kts
-splits { abi { isEnable = true; reset(); include("arm64-v8a"); isUniversalApk = false } }
-```
-
-and the native payload is:
-
-```
-lib/arm64-v8a/libAMapSDK_MAP_v10_0_600.so      19.5 MB
-lib/arm64-v8a/libBaiduMapSDK_map_v8_1_0.so     16.6 MB
-lib/arm64-v8a/libBaiduMapSDK_base_v8_1_0.so     0.6 MB
-lib/arm64-v8a/liblocSDK8b.so                    0.4 MB
-lib/arm64-v8a/libtiny_magic.so                  0.1 MB
-```
-
-No `x86_64` directory at all. The device *advertises* arm64, and the advertisement is
-misleading:
-
-```
-ro.dalvik.vm.native.bridge = libnb.so             ← a NativeBridge is configured
-ro.dalvik.vm.isa.arm64     = x86_64               ← arm64 declared as translated
-ro.product.cpu.abilist     = x86_64,arm64-v8a,x86 ← a claim, not a capability
-/system/lib64/arm64        = 372 files            ← the directory exists
-```
-
-MuMu's own log explains why third-party apps get nothing from it:
-
-```
-TranslateGameManager: onAppLaunch: packageName = com.suseoaa.locationspoofer.fork,
-                      hasPackageLaunchedBefore = false,
-                      supportTranslateReally = false, isLocalTranslateEnabled = false
-```
-
-`libnb` translates a whitelist of **games**. So the arm64 map libraries are never
-mapped in:
-
-| Installation mode | Map library outcome |
+| Rebuild symptom | Meaning |
 | --- | --- |
-| `extractNativeLibs=false` | `dlopen ".../libBaiduMapSDK_base_v8_1_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` |
-| extracted (`lib/` on disk) | loads, but JNI registration fails: `No implementation found for ... JNITools.initClass(...)` |
+| `dlopen "...libBaiduMapSDK_base_v8_2_0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)` | the native library was reached this time and the host could not satisfy the ABI |
+| `No implementation found for ... JNITools.initClass(...)` | extracted first, then JNI registration failed |
 
-Adding `x86_64` to `splits` does not help — the AARs contain no such slice.
+Those are properties of that particular build, not of the app. **The installed build
+works.** If a rebuild produces them, packaging changed and the native path is now
+being taken — check `extractNativeLibs` in `dumpsys package` before chasing keys or
+code.
 
----
-
+> **Correction.** Earlier revisions of these notes claimed the map was black on
+> x86_64 and built a whole capability matrix around it ("map needs native, injection
+> does not"). The measured fact — no `amap` library is mapped — is real; the
+> conclusion drawn from it was wrong, because rendering goes through WebView. The
+> mistake was never looking at the screen.
 ## 5. Deploying
 
 ```powershell
@@ -260,7 +230,7 @@ signal that matters; `amap=0` is not a failure on x86_64.
 | black map, key entered | key registered for a different package or SHA1 | §3 |
 | black map, key correct | debug build (debug SHA1 not registered) | §1, §3 |
 | `INVALID_USER_SCODE` | key's SHA1 does not match the signing certificate | §3 |
-| **black map but spoofing works** | **expected on x86_64 — map needs native, injection does not** | **§4** |
+| black map after a **rebuild** | packaging changed, native map lib now loaded and failing | §4 |
 | UI works but nothing is spoofed | root not granted to this app | §2 |
-| `INSTALL_FAILED_NO_MATCHING_ABIS` | installing on an x86_64 emulator with no arm64 support | §4 |
+| `INSTALL_FAILED_NO_MATCHING_ABIS` | installing a build whose `primaryCpuAbi` the host cannot satisfy | §4 |
 | release build fails at signing | no `keystore.properties` | §1 |
