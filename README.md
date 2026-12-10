@@ -160,7 +160,8 @@ docs/
   evidence/                 captures below (screenshots + logs, no personal data)
 
 third-party/
-  locationspoofer/          GPL-3.0 source snapshot of the location spoofer this setup runs
+  locationspoofer/          GPL-3.0 source snapshot of the location spoofer, 4.0.2 (public fork)
+  locationspoofer-1.35/     source of the build actually installed — 1.35.1, com.suseoaa.locationspoofer.fork
 ```
 
 ## Quick start
@@ -242,20 +243,26 @@ Setup and operations live in [REQUIREMENTS.md](docs/REQUIREMENTS.md),
 
 ## Third-party source
 
-`third-party/locationspoofer/` is a **GPL-3.0** source snapshot of the location
-spoofer this setup runs (`com.suseoaa.locationspoofer.fork`, v1.35.1 on the
-device). Its publisher's repository is gone, and the upstream project has
-withdrawn its source (it now contains only a licence and two READMEs), so the
-snapshot is kept to preserve the technique. Provenance, licence and what the
-code does: [third-party/locationspoofer/SOURCE.md](third-party/locationspoofer/SOURCE.md).
+Two source trees, deliberately both present:
 
-**The GPL-3.0 licence applies only to that directory.** Everything else here is
-MIT — do not copy code across that boundary unless you mean the result to be
+| Directory | Version | What it is |
+| --- | --- | --- |
+| **`third-party/locationspoofer-1.35/`** | **1.35.1** (`com.suseoaa.locationspoofer.fork`) | **The build actually installed on the device** — the original local build tree, verified against `dumpsys package` (versionName 1.35.1, versionCode 50). Single module, 63 Kotlin files, one 278 KB `LocationHooker.kt`. |
+| `third-party/locationspoofer/` | 4.0.2 (`com.lili679280.locationspoofer`) | A public fork of the same project, kept as a modular reference implementation (six modules, 47 files under `xposed/hooks/`). |
+
+They are different project lines, not copies. Building the 4.0.2 tree installs a
+**separate app** — it does not upgrade the 1.35.1 build. Provenance, licence and
+build requirements: ([1.35.1](third-party/locationspoofer-1.35/SOURCE.md),
+[4.0.2](third-party/locationspoofer/SOURCE.md),
+[build notes](third-party/locationspoofer/BUILD-NOTES.md)).
+
+**The GPL-3.0 licence applies only to those two directories.** Everything else here
+is MIT — do not copy code across that boundary unless you mean the result to be
 GPL-3.0 too.
 
-It is an independent app, not a module of this project, and notably **it does not
-hide its own package name** — it only hides the *use* of mock location. For the
-package-scan layer see [docs/ENV-HIDING.md](docs/ENV-HIDING.md).
+Both are independent apps, not modules of this project, and notably their
+`AntiDetectionHooker` hides the *use* of mock location only — **not** their own
+package name. For the package-scan layer see [docs/ENV-HIDING.md](docs/ENV-HIDING.md).
 
 ## Chinese originals
 

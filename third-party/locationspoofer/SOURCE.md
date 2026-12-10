@@ -40,8 +40,8 @@ reference implementation of the technique, not as a build of the APK.
 > **Read [BUILD-NOTES.md](BUILD-NOTES.md) before building.** The short version:
 > this source builds **4.0.2** under `com.lili679280.locationspoofer`, while the
 > device runs **1.35.1** as `com.suseoaa.locationspoofer.fork`. Different project
-> line, different package — the build installs **alongside**, it does not upgrade,
-> and 1.35.1's source is not obtainable from anywhere.
+> line, different package — the build installs **alongside**, it does not upgrade.
+> The source of the installed 1.35.1 build is in **`../locationspoofer-1.35/`**.
 
 ## Licence note
 

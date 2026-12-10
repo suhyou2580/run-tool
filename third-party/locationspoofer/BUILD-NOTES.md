@@ -29,10 +29,11 @@ Consequences, in order of how much they surprise people:
    layout. Screenshots and instructions for one do not describe the other.
 3. **The hook surface may differ.** The `xposed/` module here targets libxposed
    API 101+; a 1.35.x build may use a different API generation.
-4. **1.35.1's source is not obtainable.** Its publisher is unresolvable and no
-   mirror of that specific fork was found. The only route to that exact build is
-   to pull the APK off the device and decompile it — which gives you something to
-   *read*, not a project to *build*.
+4. **1.35.1's source exists locally, at `../locationspoofer-1.35/`.** Its publisher
+   is unresolvable on GitHub, but the original build tree was preserved on the build
+   machine and is included in this repository — verified against the device
+   (`com.suseoaa.locationspoofer.fork`, versionName 1.35.1, versionCode 50). **If you
+   want the app that is actually installed, build that tree, not this one.**
 
 So: if the goal is "get back to what was installed", building this is the wrong
 tool. If the goal is "have a buildable location spoofer to study", this is the
