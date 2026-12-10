@@ -146,6 +146,9 @@ scripts/
   90-mumu-fitness-grant.sh  KernelSU boot script: appops allow + pm grant for all users
   audit-fitness.sh          one-shot audit of the fitness permission state
 docs/
+  **MODIFICATION_MAP.md**  why every hook is where it is — start here
+  TECHNICAL_OVERVIEW.md     how the three layers fit together, end to end
+  PORTING_GUIDE.md          taking this to a different app
   REQUIREMENTS.md           what to install, where to get it, how to verify it
   DEPLOYMENT.md             zero-to-working walkthrough, step by step with checks
   BUILDING.md               toolchain, exact commands, troubleshooting
@@ -222,6 +225,20 @@ Nothing binary is committed. `tools/build.ps1` pulls the toolchain itself:
 - **Alipay's risk control is native.** `libsgmain` reads `/proc/self/maps`, `/proc/self/mounts` and scans for `su` binaries. Java-level hooks and `resetprop` do not reach that layer. Device-fingerprint spoofing alone did not get a fresh login through.
 - **Do not change the device fingerprint on a device that is already logged in.** Alipay binds its session to the device identity; flipping `ro.product.device` invalidates the session and escalates risk control.
 - **Cloned profiles need the module installed inside them too** — see [docs/MULTIUSER.md](docs/MULTIUSER.md).
+
+## Reading order
+
+Three documents carry the reasoning, and they are deliberately separate from the
+code:
+
+| Document | Answers |
+| --- | --- |
+| **[MODIFICATION_MAP.md](docs/MODIFICATION_MAP.md)** | **Why is each hook placed where it is?** For every intervention: what Android does natively, what fails, which alternative hook points were rejected and why, what the change costs, and whether the technique transfers to another app. This is the one to read first and the one to keep current — code says what, this says why. |
+| [TECHNICAL_OVERVIEW.md](docs/TECHNICAL_OVERVIEW.md) | How the three layers (permission probes → sensor capability → SDK decision) fit together, the process/lifecycle model, and the config channel. |
+| [PORTING_GUIDE.md](docs/PORTING_GUIDE.md) | How to analyse a different app and migrate: how to tell which layer is blocking, static and dynamic discovery, what transfers verbatim and what must be rewritten, and the traps. |
+
+Setup and operations live in [REQUIREMENTS.md](docs/REQUIREMENTS.md),
+[DEPLOYMENT.md](docs/DEPLOYMENT.md) and [BUILDING.md](docs/BUILDING.md).
 
 ## Third-party source
 
