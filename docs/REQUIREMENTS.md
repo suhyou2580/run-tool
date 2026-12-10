@@ -41,6 +41,52 @@ adb shell getprop ro.build.version.sdk     # 35 on the verified setup
 adb shell getprop ro.product.cpu.abi       # x86_64
 ```
 
+### Before you boot it: Hyper-V mode breaks arm64 translation
+
+Windows with **Hyper-V / VBS enabled** (`HypervisorPresent=True`) puts MuMu into a
+different native-loading mode, and on the **Android 15 image** its `libnb` ARM
+translation may simply refuse an app. This has been observed against Alipay itself:
+
+```
+UnsatisfiedLinkError: No implementation found for void
+  com.alipay.multiplatform.common.antdlog.Logger.native_logger_set_escape_biz(long, boolean)
+    at com.alipay.mobile.common.logging.LogCatLog.<clinit>
+```
+
+with, in the same session:
+
+```
+TranslateGameManager: onAppLaunch: packageName = com.eg.android.AlipayGphone,
+                      supportTranslateReally = false
+/proc/<pid>/maps            → libnb.so present, libantdlog_cpp.so absent
+logcat | native_bridge2_initialize → no output for the Alipay process
+```
+
+while another arm64 app on the same instance logs
+`libnb : enter native_bridge2_initialize ... arm64` and works normally. The app
+crash-loops; nothing in this repository is involved.
+
+If you hit that symptom:
+
+1. **Turn Hyper-V off** (or use a MuMu instance created with `hyperv_enabled=false`)
+   and re-check — this is the first thing to rule out.
+2. Failing that, create a **MuMu Android 12 instance** and install the whole stack
+   there; the A12 image ships the extra translation components that the A15 image
+   omits (`libhp12_x86*.so`, a complete `abi-select` list).
+3. If neither works, try LDPlayer 9 / BlueStacks 5.
+
+Check the state before blaming anything else:
+
+```bash
+adb shell getprop ro.dalvik.vm.native.bridge     # libnb.so = translation configured
+adb shell getprop ro.dalvik.vm.isa.arm64         # x86_64 = arm64 via translation
+adb shell "logcat -d | grep -i native_bridge2_initialize | tail -3"
+```
+
+If that last command prints nothing for your target app while it prints for others,
+the translation layer is declining that app — an emulator problem, not a module
+problem.
+
 > MuMu ships its own adb at `D:\MuMuPlayer\nx_device\15.0\shell\adb.exe` (the
 > exact version directory varies). You do **not** need a separate platform-tools
 > install, but you do need to know the path — `tools/preflight.ps1` probes the
