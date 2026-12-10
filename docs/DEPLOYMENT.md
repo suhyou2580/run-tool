@@ -20,11 +20,16 @@ here match the script's sections.
 
 ---
 
-## 1. Emulator up, rooted
+## 1. Download and install the emulator, then root it
 
-1. Install the emulator (MuMu 12 verified). Enable its ROOT switch in the
-   emulator settings **before** booting: Settings → ROOT permission.
-2. Boot it, then:
+**This is step zero — nothing below works without an emulator.**
+
+1. **Download MuMu Player 12** from <https://mumu.163.com/> and install it.
+   LDPlayer 9 and BlueStacks 5 are known to work as well; MuMu is what this was
+   verified on (Android 15 / SDK 35 / x86_64).
+2. **Before the first boot**, open the emulator settings → ROOT permission and
+   turn it on. (Turning it on later also works, but needs a reboot.)
+3. Boot the emulator, then:
 
 ```powershell
 $adb = "D:\MuMuPlayer\nx_device\15.0\shell\adb.exe"

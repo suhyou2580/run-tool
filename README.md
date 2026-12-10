@@ -8,6 +8,33 @@ The gate does not come from Android. It comes from Alipay's own pedometer SDK, a
 
 ---
 
+## Before anything else — download the emulator
+
+This repository is **not** a self-contained app. It is a hook module that runs
+inside an Android emulator; on its own it does nothing at all. Three things must
+exist before any command below means anything:
+
+| # | What to install | Download | Why it cannot be skipped |
+|---|---|---|---|
+| 1 | **An Android emulator — [MuMu Player 12](https://mumu.163.com/)** | <https://mumu.163.com/> | there is no Android device in this project; every command targets this emulator |
+| 2 | **Root — [KernelSU](https://github.com/tiann/KernelSU/releases)** 3.2.5 (or Magisk) | <https://github.com/tiann/KernelSU/releases> | the module installs into `/data/adb`; root is the only way in |
+| 3 | **Hook framework — [Zygisk Next](https://github.com/Dr-TSNG/ZygiskNext/releases) + [Vector](https://github.com/JingMatrix/Vector/releases)** 2.2 | links beside | the module *is* an Xposed module; without the framework it is inert |
+
+**Step zero is downloading and installing the emulator.** Nothing in this
+repository — no script, no module, no check — does anything until MuMu (or an
+equivalent emulator) is installed, rooted and running.
+
+LDPlayer 9 and BlueStacks 5 are documented as working too, but MuMu Player 12 is
+what was built and verified against (Android 15 / SDK 35 / x86_64).
+
+| | |
+| --- | --- |
+| Full list, versions, and a verify command per item | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) |
+| Order of installation, a check after every step | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| "Is my machine ready?" — 25 automated checks | `powershell -File tools\preflight.ps1` |
+
+---
+
 ## The problem
 
 A mini program (Alipay's rendering container, `XRiverActivity`) shows, on tapping **Start**:

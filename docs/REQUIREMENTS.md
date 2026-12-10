@@ -15,7 +15,10 @@ Three groups:
 
 ## A. Emulator side
 
-### A1. An Android emulator
+### A1. An Android emulator — **install this first**
+
+> **Step zero.** Nothing else in this repository can run without it. Download,
+> install, boot, and enable root before touching anything else.
 
 | | |
 | --- | --- |
@@ -23,6 +26,13 @@ Three groups:
 | Also known to work | LDPlayer 9, BlueStacks 5, Android Studio AVD — anything where you can enable root and install an LSPosed framework |
 | Download | <https://mumu.163.com/> (official site) |
 | Why | the target app only exists as an Android app; the whole project is about what an emulator *does not* provide |
+
+```text
+1. Download MuMu Player 12 from https://mumu.163.com/
+2. Install it, then open 设置 / Settings -> ROOT permission and turn it on
+3. Boot the emulator
+4. adb connect 127.0.0.1:7555 && adb devices -l
+```
 
 Verify: `adb devices` lists a device, and
 
