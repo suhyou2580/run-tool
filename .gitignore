@@ -1,0 +1,42 @@
+# ---- downloaded toolchain (fetched by tools/build.ps1, never committed) ----
+apkbuild/
+dl/
+jdk/
+jdk-*/
+plat/
+platforms/
+bt/
+build-tools/
+sdk/
+
+# ---- third-party binaries and build output ----
+*.zip
+*.jar
+*.apk
+*.dex
+*.class
+*.jks
+*.keystore
+*.so
+*.odex
+*.vdex
+build/
+out/
+dist/
+
+# ---- never commit re-distributable app payloads ----
+*.xapk
+*.apks
+
+# ---- local scratch ----
+*.log
+*.tmp
+props_backup.txt
+node_modules/
+__pycache__/
+*.pyc
+
+# ---- OS noise ----
+Thumbs.db
+.DS_Store
+desktop.ini

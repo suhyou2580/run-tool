@@ -1,0 +1,120 @@
+12-07 13:54:03.350 I/VectorLegacyBridge( 3784): FitRelief: hooks installed for com.eg.android.AlipayGphone:tools
+12-07 13:54:03.350 I/FitRelief( 3784): hooks installed for com.eg.android.AlipayGphone:tools
+12-07 13:54:03.490 V/VectorLegacyBridge( 3878): Loading legacy module com.mumu.fitrelief from /data/app/~~qjc3P0BkRJacSDSx2XyLpQ==/com.mumu.fitrelief-F_cnkcNVdNoWXw3uhG2lJg==/base.apk
+12-07 13:54:03.491 V/VectorLegacyBridge( 3878):   Loading class com.mumu.fitrelief.Hook
+12-07 13:54:03.523 I/VectorLegacyBridge( 3784): FitRelief: PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:03.523 I/FitRelief( 3784): PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:03.524 I/VectorLegacyBridge( 3050): FitRelief: PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.WRITE_SECURE_SETTINGS
+12-07 13:54:03.524 I/FitRelief( 3050): PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.WRITE_SECURE_SETTINGS
+12-07 13:54:03.592 I/VectorLegacyBridge( 3775): FitRelief: loading into com.eg.android.AlipayGphone:sandboxed_privilege_process0
+12-07 13:54:03.592 I/FitRelief( 3775): loading into com.eg.android.AlipayGphone:sandboxed_privilege_process0
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:03.592 D/Vector  ( 3775): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:03.592 I/VectorLegacyBridge( 3775): FitRelief: BOOTCLASSLOADER unavailable: java.lang.ClassNotFoundException: de.robv.android.xposed.XposedBridge
+12-07 13:54:03.592 I/FitRelief( 3775): BOOTCLASSLOADER unavailable: java.lang.ClassNotFoundException: de.robv.android.xposed.XposedBridge
+12-07 13:54:03.593 I/VectorLegacyBridge( 3775): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:03.593 I/FitRelief( 3775): class not found: android.content.ContextImpl
+12-07 13:54:03.593 I/VectorLegacyBridge( 3775): FitRelief: bootLoader=null contextImpl=null
+12-07 13:54:03.593 I/FitRelief( 3775): bootLoader=null contextImpl=null
+12-07 13:54:03.593 I/VectorLegacyBridge( 3775): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:03.593 I/FitRelief( 3775): class not found: android.content.ContextImpl
+12-07 13:54:03.603 I/VectorLegacyBridge( 3775): FitRelief: hooked int api android.content.ContextWrapper force=true n=5
+12-07 13:54:03.603 I/FitRelief( 3775): hooked int api android.content.ContextWrapper force=true n=5
+12-07 13:54:03.611 I/VectorLegacyBridge( 3775): FitRelief: hooked int api android.app.ApplicationPackageManager force=false n=1
+12-07 13:54:03.611 I/FitRelief( 3775): hooked int api android.app.ApplicationPackageManager force=false n=1
+12-07 13:54:03.623 I/VectorLegacyBridge( 3775): FitRelief: hooked int api android.app.AppOpsManager force=false n=43
+12-07 13:54:03.623 I/FitRelief( 3775): hooked int api android.app.AppOpsManager force=false n=43
+12-07 13:54:03.623 I/VectorLegacyBridge( 3775): FitRelief: class not found: android.permission.PermissionChecker
+12-07 13:54:03.623 I/FitRelief( 3775): class not found: android.permission.PermissionChecker
+12-07 13:54:03.627 I/VectorLegacyBridge( 3775): FitRelief: hooked int api androidx.core.content.PermissionChecker force=true n=4
+12-07 13:54:03.627 I/FitRelief( 3775): hooked int api androidx.core.content.PermissionChecker force=true n=4
+12-07 13:54:03.627 I/VectorLegacyBridge( 3775): FitRelief: hooked int api androidx.core.content.ContextCompat force=true n=1
+12-07 13:54:03.627 I/FitRelief( 3775): hooked int api androidx.core.content.ContextCompat force=true n=1
+12-07 13:54:03.628 I/VectorLegacyBridge( 3775): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:03.628 I/FitRelief( 3775): class not found: android.content.ContextImpl
+12-07 13:54:03.629 I/VectorLegacyBridge( 3775): FitRelief: hooked void api android.content.ContextWrapper n=7
+12-07 13:54:03.629 I/FitRelief( 3775): hooked void api android.content.ContextWrapper n=7
+12-07 13:54:03.634 I/VectorLegacyBridge( 3775): FitRelief: sensor hooks installed
+12-07 13:54:03.634 I/FitRelief( 3775): sensor hooks installed
+12-07 13:54:03.634 I/VectorLegacyBridge( 3775): FitRelief: hooks installed for com.eg.android.AlipayGphone:sandboxed_privilege_process0
+12-07 13:54:03.634 I/FitRelief( 3775): hooks installed for com.eg.android.AlipayGphone:sandboxed_privilege_process0
+12-07 13:54:03.692 I/VectorLegacyBridge( 3784): FitRelief: PROBE android.content.ContextWrapper#checkPermission :: android.permission.WRITE_EXTERNAL_STORAGE
+12-07 13:54:03.692 I/FitRelief( 3784): PROBE android.content.ContextWrapper#checkPermission :: android.permission.WRITE_EXTERNAL_STORAGE
+12-07 13:54:03.872 I/VectorLegacyBridge( 3775): FitRelief: PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:03.873 I/FitRelief( 3775): PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:03.881 I/VectorLegacyBridge( 3050): FitRelief: getSensorList(19) -> virtual
+12-07 13:54:03.881 I/FitRelief( 3050): getSensorList(19) -> virtual
+12-07 13:54:04.207 I/VectorLegacyBridge( 3878): FitRelief: loading into com.eg.android.AlipayGphone:gpu_process
+12-07 13:54:04.207 I/FitRelief( 3878): loading into com.eg.android.AlipayGphone:gpu_process
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.bootLoader(Hook.java:81)
+12-07 13:54:04.207 D/Vector  ( 3878): 	at com.mumu.fitrelief.Hook.handleLoadPackage(Hook.java:64)
+12-07 13:54:04.208 I/VectorLegacyBridge( 3878): FitRelief: BOOTCLASSLOADER unavailable: java.lang.ClassNotFoundException: de.robv.android.xposed.XposedBridge
+12-07 13:54:04.208 I/FitRelief( 3878): BOOTCLASSLOADER unavailable: java.lang.ClassNotFoundException: de.robv.android.xposed.XposedBridge
+12-07 13:54:04.208 I/VectorLegacyBridge( 3878): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:04.208 I/FitRelief( 3878): class not found: android.content.ContextImpl
+12-07 13:54:04.208 I/VectorLegacyBridge( 3878): FitRelief: bootLoader=null contextImpl=null
+12-07 13:54:04.208 I/FitRelief( 3878): bootLoader=null contextImpl=null
+12-07 13:54:04.209 I/VectorLegacyBridge( 3878): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:04.209 I/FitRelief( 3878): class not found: android.content.ContextImpl
+12-07 13:54:04.211 I/VectorLegacyBridge( 3878): FitRelief: hooked int api android.content.ContextWrapper force=true n=5
+12-07 13:54:04.211 I/FitRelief( 3878): hooked int api android.content.ContextWrapper force=true n=5
+12-07 13:54:04.212 I/VectorLegacyBridge( 3878): FitRelief: hooked int api android.app.ApplicationPackageManager force=false n=1
+12-07 13:54:04.212 I/FitRelief( 3878): hooked int api android.app.ApplicationPackageManager force=false n=1
+12-07 13:54:04.220 I/VectorLegacyBridge( 3878): FitRelief: hooked int api android.app.AppOpsManager force=false n=43
+12-07 13:54:04.220 I/FitRelief( 3878): hooked int api android.app.AppOpsManager force=false n=43
+12-07 13:54:04.221 I/VectorLegacyBridge( 3878): FitRelief: class not found: android.permission.PermissionChecker
+12-07 13:54:04.221 I/FitRelief( 3878): class not found: android.permission.PermissionChecker
+12-07 13:54:04.222 I/VectorLegacyBridge( 3878): FitRelief: hooked int api androidx.core.content.PermissionChecker force=true n=4
+12-07 13:54:04.222 I/FitRelief( 3878): hooked int api androidx.core.content.PermissionChecker force=true n=4
+12-07 13:54:04.222 I/VectorLegacyBridge( 3878): FitRelief: hooked int api androidx.core.content.ContextCompat force=true n=1
+12-07 13:54:04.222 I/FitRelief( 3878): hooked int api androidx.core.content.ContextCompat force=true n=1
+12-07 13:54:04.222 I/VectorLegacyBridge( 3878): FitRelief: class not found: android.content.ContextImpl
+12-07 13:54:04.222 I/FitRelief( 3878): class not found: android.content.ContextImpl
+12-07 13:54:04.224 I/VectorLegacyBridge( 3878): FitRelief: hooked void api android.content.ContextWrapper n=7
+12-07 13:54:04.224 I/FitRelief( 3878): hooked void api android.content.ContextWrapper n=7
+12-07 13:54:04.225 I/VectorLegacyBridge( 3878): FitRelief: sensor hooks installed
+12-07 13:54:04.225 I/FitRelief( 3878): sensor hooks installed
+12-07 13:54:04.225 I/VectorLegacyBridge( 3878): FitRelief: hooks installed for com.eg.android.AlipayGphone:gpu_process
+12-07 13:54:04.225 I/FitRelief( 3878): hooks installed for com.eg.android.AlipayGphone:gpu_process
+12-07 13:54:04.475 I/VectorLegacyBridge( 3878): FitRelief: PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:04.475 I/FitRelief( 3878): PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_PHONE_STATE
+12-07 13:54:06.919 I/VectorLegacyBridge( 3050): FitRelief: PROBE androidx.core.content.ContextCompat#checkSelfPermission :: android.permission.ACCESS_COARSE_LOCATION
+12-07 13:54:06.919 I/FitRelief( 3050): PROBE androidx.core.content.ContextCompat#checkSelfPermission :: android.permission.ACCESS_COARSE_LOCATION
+12-07 13:54:08.334 I/VectorLegacyBridge( 3323): FitRelief: PROBE android.content.ContextWrapper#checkPermission :: android.permission.ACCESS_FINE_LOCATION
+12-07 13:54:08.334 I/FitRelief( 3323): PROBE android.content.ContextWrapper#checkPermission :: android.permission.ACCESS_FINE_LOCATION
+12-07 13:54:15.629 I/VectorLegacyBridge( 3050): FitRelief: PROBE android.content.ContextWrapper#checkPermission :: android.permission.READ_CONTACTS
+12-07 13:54:15.629 I/FitRelief( 3050): PROBE android.content.ContextWrapper#checkPermission :: android.permission.READ_CONTACTS
+12-07 13:54:15.733 I/VectorLegacyBridge( 3050): FitRelief: PROBE probe checkPermission :: android.permission.ACCESS_WIFI_STATE
+12-07 13:54:15.733 I/FitRelief( 3050): PROBE probe checkPermission :: android.permission.ACCESS_WIFI_STATE
+12-07 13:54:15.734 I/VectorLegacyBridge( 3050): FitRelief: PROBE probe checkPermission :: android.permission.ACCESS_FINE_LOCATION
+12-07 13:54:15.734 I/FitRelief( 3050): PROBE probe checkPermission :: android.permission.ACCESS_FINE_LOCATION
+12-07 13:54:16.157 I/VectorLegacyBridge( 3050): FitRelief: PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_DEVICE_CONFIG
+12-07 13:54:16.157 I/FitRelief( 3050): PROBE android.content.ContextWrapper#checkCallingOrSelfPermission :: android.permission.READ_DEVICE_CONFIG
+12-07 13:54:17.034 I/VectorLegacyBridge( 3050): FitRelief: PROBE probe checkPermission :: cn.org.ifaa.permission.USE_IFAA_MANAGER
+12-07 13:54:17.034 I/FitRelief( 3050): PROBE probe checkPermission :: cn.org.ifaa.permission.USE_IFAA_MANAGER
+12-07 13:54:28.255 I/VectorLegacyBridge( 3050): FitRelief: PROBE probe checkPermission :: android.permission.ACCESS_NETWORK_STATE
+12-07 13:54:28.255 I/FitRelief( 3050): PROBE probe checkPermission :: android.permission.ACCESS_NETWORK_STATE
+12-07 13:54:31.090 I/VectorLegacyBridge( 3323): FitRelief: built virtual sensor type=19 name=Step Counter (virtual)
+12-07 13:54:31.090 I/FitRelief( 3323): built virtual sensor type=19 name=Step Counter (virtual)
+12-07 13:54:31.090 I/VectorLegacyBridge( 3323): FitRelief: getSensorList(19) -> virtual
+12-07 13:54:31.090 I/FitRelief( 3323): getSensorList(19) -> virtual
+12-07 13:54:31.664 I/VectorLegacyBridge( 3050): FitRelief: PROBE android.content.ContextWrapper#checkPermission :: android.permission.BLUETOOTH_ADVERTISE
+12-07 13:54:31.664 I/FitRelief( 3050): PROBE android.content.ContextWrapper#checkPermission :: android.permission.BLUETOOTH_ADVERTISE
+12-07 13:55:16.830 I/VectorLegacyBridge( 3050): FitRelief: getSensorList(19) -> virtual
+12-07 13:55:16.830 I/FitRelief( 3050): getSensorList(19) -> virtual
+12-07 13:55:27.970 I/VectorLegacyBridge( 3050): FitRelief: getSensorList(19) -> virtual
+12-07 13:55:27.970 I/FitRelief( 3050): getSensorList(19) -> virtual
+12-07 13:55:42.050 I/VectorLegacyBridge( 3050): FitRelief: PROBE android.content.ContextWrapper#checkPermission :: android.permission.READ_MEDIA_IMAGES
+12-07 13:55:42.050 I/FitRelief( 3050): PROBE android.content.ContextWrapper#checkPermission :: android.permission.READ_MEDIA_IMAGES

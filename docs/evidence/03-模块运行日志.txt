@@ -1,0 +1,60 @@
+12-07 20:13:42.550  3866  3866 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.util.PedometerUtils n=13
+12-07 20:13:42.869  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.jsapi.PedometerBridgeExtension n=26
+12-07 20:13:42.902  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.jsapi.PedometerKitBridgeExtension n=62
+12-07 20:13:42.903  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.jsapi.PedometerComponentImpl n=9
+12-07 20:13:42.903  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.jsapi.DetectUtils$DetectPedometerStatus n=0
+12-07 20:13:42.910  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.H5Plugin.HealthPedometerBridgeExtension n=44
+12-07 20:13:42.915  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.PedometerServiceImpl n=22
+12-07 20:13:42.916  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.PedometerServiceNoOp n=8
+12-07 20:13:42.917  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.PermissionPedometerCompat n=6
+12-07 20:13:42.917  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.permission.pedometer.PedometerPermissionGuide n=1
+12-07 20:13:42.918  3810  3810 I FitRelief: pedometer hooked com.alipay.mobile.healthcommon.sdk.PedometerFactory n=7
+12-07 20:13:42.923  3810  3810 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.PedometerSDK n=22
+12-07 20:13:42.928  3810  3810 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.datasource.PedometerAgent n=23
+12-07 20:13:42.933  3810  3810 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.datasource.sensor.core.SensorPedometer n=24
+12-07 20:13:42.933  3810  3810 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.datasource.feature.PedometerStatus n=0
+12-07 20:13:42.980  3810  3810 I FitRelief: pedometer hooked com.alibaba.health.pedometer.core.util.PedometerUtils n=13
+12-07 20:13:43.359  3749  3896 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:43.557  3866  3920 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:43.997  3810  3952 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:57.002  3810  3952 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:57.107  3308  3404 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:57.361  3749  3896 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:57.411  3006  3074 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:13:57.565  3866  3920 I FitRelief: cfg <- cadence=178 enabled=1   => cadence=178.0 enabled=true
+12-07 20:14:21.257  3006  4721 I FitRelief: onSensorChanged hooked: com.loc.ey
+12-07 20:14:25.181  3006  4194 I FitRelief: onSensorChanged hooked: com.alipay.mobileaix.feature.sensor.SensorFeatureTask
+12-07 20:15:00.795  3006  5146 I FitRelief: PED PedometerKitBridgeExtension#initComponent -> null
+12-07 20:15:00.795  3006  5146 I FitRelief: PED PedometerKitBridgeExtension#onInitialized -> null
+12-07 20:15:00.796  3006  5042 I FitRelief: PED PedometerKitBridgeExtension#isSwitchOpen("sport_auth_optimize_state_switch") -> true
+12-07 20:15:00.796  3006  5042 I FitRelief: PED PedometerKitBridgeExtension#getRpcCacheTimestamp(App02) -> 1796645398012
+12-07 20:15:00.796  3006  5042 I FitRelief: PED PedometerKitBridgeExtension#isBelowTimeWait(Long) -> true
+12-07 20:15:00.796  3006  5042 I FitRelief: PED PedometerKitBridgeExtension#packageQuerySportAuthStateParam(JSONObject,JSONObject,Boolean,"1796645700736") -> null
+12-07 20:15:00.796  3006  5042 I FitRelief: PED PedometerKitBridgeExtension#querySportAuthState(CRVPage,CRVApp,DefaultApiContext,"authSplit") -> com.alibaba.ariver.engine.api.bridge.extension.BridgeResponse@de899a7
+12-07 20:15:01.274  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#isSwitchOpen("sport_auth_optimize_query_switch") -> true
+12-07 20:15:01.275  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#getAuthTypesArray(JSONArray,"") -> ["sensor"]
+12-07 20:15:01.278  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#isSensorAvailable(DefaultApiContext) -> false
+12-07 20:15:01.278  3006  5050 I FitRelief: FORCE-TRUE PedometerKitBridgeExtension#isSensorAvailable
+12-07 20:15:01.278  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#access$700(PedometerKitBridgeExtension,DefaultApiContext) -> true
+12-07 20:15:01.279  3006  5050 I FitRelief: PED PedometerComponentImpl#d(App02) -> true
+12-07 20:15:01.280  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#packageStateInfoParam(JSONObject,"sensor",Boolean,Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645701254","status":"authed"}}
+12-07 20:15:01.280  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#access$100(PedometerKitBridgeExtension,JSONObject,"sensor",Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645701254","status":"authed"}}
+12-07 20:15:01.282  3006  5050 I FitRelief: PED PedometerComponentImpl#c(Integer,App02,z0) -> null
+12-07 20:15:01.282  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#querySensorAuthPermission(DefaultApiContext,JSONObject,JSONArray,j1) -> null
+12-07 20:15:01.282  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#access$800(PedometerKitBridgeExtension,DefaultApiContext,JSONObject,JSONArray) -> null
+12-07 20:15:01.282  3006  5050 I FitRelief: PED PedometerKitBridgeExtension#queryDeviceSportAuthorize(JSONArray,"","1796645701254","homeMain") -> null
+12-07 20:15:01.581  3006  3006 I FitRelief: onSensorChanged hooked: com.alibaba.ariver.commonability.map.app.core.SensorEventHelper
+12-07 20:15:01.584  3006  3006 I FitRelief: onSensorChanged hooked: com.amap.api.mapcore.util.aa
+12-07 20:15:11.446  3006  3195 I FitRelief: FORCE-TRUE PedometerAgent#isSupported
+12-07 20:15:11.446  3006  3174 I FitRelief: FORCE-TRUE PedometerAgent#isSupported
+12-07 20:15:11.447  3006  3195 I FitRelief: FORCE-TRUE PedometerUtils#isDebug
+12-07 20:15:11.449  3006  3195 I FitRelief: PED PedometerUtils#enableSensorHandler -> true
+12-07 20:15:11.450  3006  3195 I FitRelief: FORCE-TRUE PedometerUtils#isDebug
+12-07 20:15:40.956  3006  5630 I FitRelief: FORCE-TRUE PedometerKitBridgeExtension#isSensorAvailable
+12-07 20:15:40.957  3006  5630 I FitRelief: PED PedometerKitBridgeExtension#packageStateInfoParam(JSONObject,"sensor",Boolean,Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645740948","status":"authed"}}
+12-07 20:15:40.957  3006  5630 I FitRelief: PED PedometerKitBridgeExtension#access$100(PedometerKitBridgeExtension,JSONObject,"sensor",Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645740948","status":"authed"}}
+12-07 20:15:40.959  3006  5630 I FitRelief: PED PedometerKitBridgeExtension#queryDeviceSportAuthorize(JSONArray,"","1796645740948","homeMain") -> null
+12-07 20:16:08.674  3006  5814 I FitRelief: FORCE-TRUE PedometerKitBridgeExtension#isSensorAvailable
+12-07 20:16:08.674  3006  5814 I FitRelief: PED PedometerKitBridgeExtension#packageStateInfoParam(JSONObject,"sensor",Boolean,Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645768663","status":"authed"}}
+12-07 20:16:08.674  3006  5814 I FitRelief: PED PedometerKitBridgeExtension#access$100(PedometerKitBridgeExtension,JSONObject,"sensor",Boolean) -> {"authCanOpen":false,"authOpen":true,"authState":"authed","authType":"sensor","extInfo":{"intercept":false,"source":"sensor","spmInfo":"1796645768663","status":"authed"}}
+12-07 20:16:08.675  3006  5814 I FitRelief: PED PedometerKitBridgeExtension#queryDeviceSportAuthorize(JSONArray,"","1796645768663","homeMain") -> null
