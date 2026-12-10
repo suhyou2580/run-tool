@@ -267,11 +267,10 @@ The publisher's repository is gone and the upstream project withdrew its source,
 this snapshot is the only surviving copy of the tree that actually runs here.
 
 > **Before you build it, read [third-party/README.md](third-party/README.md).**
-> Three things bite every fresh clone: the map is **black without your own AMap
-> key** (keys bind to package name *and* signing SHA1); **root is granted per app**
-> and withholding it fails silently; and on **x86_64 the map is black but the
-> spoofing still works** — map rendering needs nativearm64 libraries, location
-> injection does not.
+> Two things bite every fresh clone: the map is **black without your own AMap key**
+> (keys bind to package name *and* signing SHA1), and **root is granted per app** —
+> withholding it fails silently. The installed build runs fine on x86_64; a
+> *rebuild* is where native-loading problems can appear.
 
 Provenance and what was excluded: [SOURCE.md](third-party/locationspoofer-1.35/SOURCE.md).
 Build, root, keys, architecture, deployment: [BUILD-NOTES.md](third-party/locationspoofer-1.35/BUILD-NOTES.md).
