@@ -23,15 +23,25 @@ LocationSpoofer 3.0.0".
 | --- | --- |
 | Source | `https://github.com/liliwiki/LocationSpoofer` (`main`) |
 | Parent | originally `HuangZhuoRui/LocationSpoofer` (source withdrawn) |
+| **Version** | **4.0.2** (versionCode 40002) |
 | Namespace | `com.vincenthzr.locationspoofer` |
 | Application id | `com.lili679280.locationspoofer` |
 | Language | Kotlin (243 files, 0 Java) |
+| Native libraries | **none** — pure dex, therefore no ABI restriction (see BUILD-NOTES §4) |
+| Maps hooked | AMap/高德 (81 refs), Baidu (62), Tencent (46) |
+| Root required | **yes** — KernelSU / APatch / Magisk (see BUILD-NOTES §2) |
 | Licence | **GPL-3.0** — see `LICENSE` in this directory |
 | Snapshot size | ~2.5 MB, 308 files |
 
 This is **not** byte-identical to the APK on the device: the installed build came
 from a different fork and carries a different application id. Treat it as the
 reference implementation of the technique, not as a build of the APK.
+
+> **Read [BUILD-NOTES.md](BUILD-NOTES.md) before building.** The short version:
+> this source builds **4.0.2** under `com.lili679280.locationspoofer`, while the
+> device runs **1.35.1** as `com.suseoaa.locationspoofer.fork`. Different project
+> line, different package — the build installs **alongside**, it does not upgrade,
+> and 1.35.1's source is not obtainable from anywhere.
 
 ## Licence note
 
