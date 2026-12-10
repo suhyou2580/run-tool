@@ -12,12 +12,11 @@ The gate does not come from Android. It comes from Alipay's own pedometer SDK, a
 > records, circumvent assessments, or deceive any platform. Read it before using
 > anything here.
 
-> **Looking for the location spoofer installed on the device?** Go straight to
-> [`third-party/locationspoofer-1.35/`](third-party/locationspoofer-1.35/SOURCE.md)
-> — version 1.35.1, package `com.suseoaa.locationspoofer.fork`. The sibling
-> [`locationspoofer-4.0.2/`](third-party/locationspoofer-4.0.2/SOURCE.md) is a
-> different project line with a different package name; building it installs a
-> *second* app rather than upgrading.
+> **Looking for the location spoofer installed on the device?** It is
+> [`third-party/locationspoofer-1.35/`](third-party/locationspoofer-1.35/SOURCE.md) —
+> version 1.35.1, package `com.suseoaa.locationspoofer.fork`. Build notes (root
+> grant, map keys, x86_64 caveats):
+> [BUILD-NOTES.md](third-party/locationspoofer-1.35/BUILD-NOTES.md).
 
 ---
 
@@ -167,8 +166,7 @@ docs/
   evidence/                 captures below (screenshots + logs, no personal data)
 
 third-party/
-  locationspoofer/          GPL-3.0 source snapshot of the location spoofer, 4.0.2 (public fork)
-  locationspoofer-1.35/     source of the build actually installed — 1.35.1, com.suseoaa.locationspoofer.fork
+  locationspoofer-1.35/     GPL-3.0 source of the location spoofer — 1.35.1, com.suseoaa.locationspoofer.fork
 ```
 
 ## Quick start
@@ -250,29 +248,31 @@ Setup and operations live in [REQUIREMENTS.md](docs/REQUIREMENTS.md),
 
 ## Third-party source
 
-Two source trees, deliberately both present:
+`third-party/locationspoofer-1.35/` — the location spoofer this setup runs.
 
-| Directory | Version | What it is |
-| --- | --- | --- |
-| **`third-party/locationspoofer-1.35/`** | **1.35.1** (`com.suseoaa.locationspoofer.fork`) | **The build actually installed on the device** — the original local build tree, verified against `dumpsys package` (versionName 1.35.1, versionCode 50). Single module, 63 Kotlin files, one 278 KB `LocationHooker.kt`. |
-| `third-party/locationspoofer-4.0.2/` | 4.0.2 (`com.lili679280.locationspoofer`) | A public fork of the same project, kept as a modular reference implementation (six modules, 47 files under `xposed/hooks/`). |
+| | |
+| --- | --- |
+| Version | **1.35.1** (versionCode 50) |
+| Application id | `com.suseoaa.locationspoofer.fork` |
+| Verified against | `adb shell dumpsys package …` reports `versionName=1.35.1 versionCode=50` |
+| Structure | single module, 63 Kotlin files, 20 180 lines, one 278 KB `LocationHooker.kt` |
+| Licence | **GPL-3.0** |
 
-They are different project lines, not copies. Building the 4.0.2 tree installs a
-**separate app** — it does not upgrade the 1.35.1 build.
+The publisher's repository is gone and the upstream project withdrew its source, so
+this snapshot is the only surviving copy of the tree that actually runs here.
 
-> **Before you build either one, read [third-party/README.md](third-party/README.md).**
-> Two things bite every fresh clone: the map is **black without your own AMap key**
-> (keys are bound to both the package name *and* the signing SHA1, so a 1.35 key
-> cannot work in 4.0.2), and the built APK is **arm64-only** — it will not install
-> on an x86_64 emulator even though the hook module in this repo runs there fine.
+> **Before you build it, read [third-party/README.md](third-party/README.md).**
+> Three things bite every fresh clone: the map is **black without your own AMap
+> key** (keys bind to package name *and* signing SHA1); **root is granted per app**
+> and withholding it fails silently; and on **x86_64 the map is black but the
+> spoofing still works** — map rendering needs nativearm64 libraries, location
+> injection does not.
 
-Provenance, licence and build requirements: ([1.35.1](third-party/locationspoofer-1.35/SOURCE.md),
-[4.0.2](third-party/locationspoofer-4.0.2/SOURCE.md),
-[build notes](third-party/locationspoofer-4.0.2/BUILD-NOTES.md)).
+Provenance and what was excluded: [SOURCE.md](third-party/locationspoofer-1.35/SOURCE.md).
+Build, root, keys, architecture, deployment: [BUILD-NOTES.md](third-party/locationspoofer-1.35/BUILD-NOTES.md).
 
-**The GPL-3.0 licence applies only to those two directories.** Everything else here
-is MIT — do not copy code across that boundary unless you mean the result to be
-GPL-3.0 too.
+**The GPL-3.0 licence applies only to that directory.** Everything else here is MIT
+— do not copy code across that boundary unless you mean the result to be GPL-3.0 too.
 
 Both are independent apps, not modules of this project, and notably their
 `AntiDetectionHooker` hides the *use* of mock location only — **not** their own
@@ -314,7 +314,7 @@ commands quoted there; none of those commands depend on the removed images.
 ## License
 
 MIT. See [LICENSE](LICENSE). Third-party material under
-`third-party/locationspoofer-4.0.2/` is GPL-3.0.
+`third-party/locationspoofer-1.35/` is GPL-3.0.
 
 ## Disclaimer
 

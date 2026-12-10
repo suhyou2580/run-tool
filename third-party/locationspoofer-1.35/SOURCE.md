@@ -19,24 +19,6 @@ Verified match: `build.gradle.kts` declares
 `adb shell dumpsys package com.suseoaa.locationspoofer.fork` reports
 `versionName=1.35.1 versionCode=50`. Same package, same version.
 
-## Relationship to `../locationspoofer-4.0.2/` (4.0.2)
-
-Both directories exist on purpose. They are **different project lines**, not two
-copies of one thing.
-
-| | `locationspoofer-1.35/` (this one) | `../locationspoofer-4.0.2/` |
-| --- | --- | --- |
-| Version | **1.35.1** | 4.0.2 |
-| Application id | **`com.suseoaa.locationspoofer.fork`** | `com.lili679280.locationspoofer` |
-| Structure | single module | six modules (`app`, `app-ui`, `core-data`, `core-geo`, `service`, `xposed`) |
-| Hook code | **one 278 KB `LocationHooker.kt`** | 47 files under `xposed/hooks/`, largest 90 KB |
-| On the device | **yes — this is what runs** | no |
-| Obtainable elsewhere | no (publisher gone) | yes (public fork) |
-
-**If you want the app that is installed, build this one.** If you want a
-maintained, modular reference implementation of the same technique, read the 4.0.2
-tree. The hooking concepts transfer; the class names and file layout do not.
-
 ## What is inside
 
 ```
@@ -55,9 +37,9 @@ app/src/main/
 
 The 278 KB single-file hooker is the thing worth reading. Everything in
 [TECHNICAL_OVERVIEW.md](../../docs/TECHNICAL_OVERVIEW.md) and
-[MODIFICATION_MAP.md](../../docs/MODIFICATION_MAP.md) applies conceptually, but
-the code shape is the opposite of the 4.0.2 tree: one file, no module boundaries,
-class names inlined at each hook site.
+[MODIFICATION_MAP.md](../../docs/MODIFICATION_MAP.md) applies conceptually, but the
+code shape is different from this repository's own module: one file, no module
+boundaries, class names inlined at each hook site.
 
 ## What was deliberately excluded
 
@@ -74,8 +56,8 @@ set at runtime through settings — no real credential is committed.
 
 ## Building it
 
-Same requirements as the 4.0.2 tree (JDK 17+, SDK 35, Gradle 8.x) — see
-[../locationspoofer-4.0.2/BUILD-NOTES.md](../locationspoofer-4.0.2/BUILD-NOTES.md) §1.
+Same requirements as any modern Android build (JDK 17+, SDK 35, Gradle 8.x) — see
+[BUILD-NOTES.md](BUILD-NOTES.md) §1.
 
 Before building, create `keystore.properties` and a keystore, or the release build
 fails at the signing step:
@@ -93,9 +75,9 @@ For a rebuild of this source, a fresh key plus `adb uninstall` is the clean rout
 
 ## On the maps
 
-This build **bundles the map SDKs as native libraries**, and so does the 4.0.2 tree
-— its `libs.amap.map` / `libs.baidu.map` are AARs carrying the same kind of arm64
-`.so` files. Neither tree is architecture-independent. From the installed APK:
+This build **bundles the map SDKs as native libraries**. They are `arm64-v8a` only,
+which is why the map panel cannot render on an x86_64 emulator while the spoofing
+itself still works — see [BUILD-NOTES.md](BUILD-NOTES.md) §4. From the installed APK:
 
 ```
 lib/arm64-v8a/libAMapSDK_MAP_v10_0_600.so      19.5 MB   ← 高德, the default
