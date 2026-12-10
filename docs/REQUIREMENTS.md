@@ -91,6 +91,13 @@ problem.
 > exact version directory varies). You do **not** need a separate platform-tools
 > install, but you do need to know the path — `tools/preflight.ps1` probes the
 > known locations automatically.
+>
+> **Custom install path?** MuMu can be relocated (e.g. `D:\123\应用\MuMuPlayer`), and
+> the probe list only covers the defaults. Pass it explicitly:
+>
+> ```powershell
+> powershell -File tools\preflight.ps1 -Adb "D:\your\path\MuMuPlayer\nx_device\15.0\shell\adb.exe"
+> ```
 
 ### A2. Root
 

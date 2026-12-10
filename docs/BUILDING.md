@@ -98,6 +98,83 @@ adb shell uiautomator dump /sdcard/u.xml
 adb pull /sdcard/u.xml
 ```
 
+## Build-chain traps on Windows
+
+These are not code problems; they are what the toolchain does on a fresh Windows
+box. All have been hit in practice.
+
+### `Task '.35.1' not found in root project`
+
+Passing a Gradle property from PowerShell:
+
+```powershell
+.\gradlew.bat assembleRelease -PappVersionName=1.35.1     # breaks
+```
+
+PowerShell splits the argument at the dot and Gradle receives `-PappVersionName=1`
+plus a stray task `.35.1`:
+
+```
+Task '.35.1' not found in root project 'LocationSpoofer'.
+```
+
+Quote it — `-PappVersionName='1.35.1'` — or, more reliably, use the environment
+variable the build also reads:
+
+```powershell
+$env:APP_VERSION_NAME = '1.35.1'
+$env:APP_VERSION_CODE = '50'
+.\gradlew.bat assembleRelease
+```
+
+The same applies to any `-P` value containing dots or spaces.
+
+### `curl: (35) CRYPT_E_REVOCATION_OFFLINE`
+
+Windows schannel cannot reach the certificate revocation list:
+
+```
+curl: (35) schannel: next InitializeSecurityContext failed:
+  CRYPT_E_REVOCATION_OFFLINE (0x80092013)
+```
+
+Add `--ssl-no-revoke` to the curl call, or use a different TLS backend.
+
+### `HTTP/1.1 404` on the command-line tools
+
+`commandlinetools-win-latest.zip` returns 404 — the filename carries a build number
+and `latest` is not a valid alias:
+
+```
+.../commandlinetools-win-latest.zip          404
+.../commandlinetools-win-<build>_latest.zip  200
+```
+
+Look up the current build number on the SDK download page rather than guessing.
+
+### `Package android-37 not found`
+
+From Android 17 (API 37) the platform package name carries a **minor** version:
+
+```
+sdkmanager "platforms;android-37"      → Package platforms not found
+sdkmanager "platforms;android-37.2"    → ok
+```
+
+`compileSdk` stays `37`; only the *package id* has the decimal.
+
+### GitHub downloads stall at a couple of MB
+
+`curl: (56) Recv failure: Connection was reset` partway through a Gradle
+distribution or release archive, while Google and mirror hosts move megabytes per
+second at the same moment. Retrying works eventually; switching the host is faster:
+
+- Gradle: replace `distributionUrl` in `gradle-wrapper.properties` with
+  `https://mirrors.cloud.tencent.com/gradle/gradle-X.Y-bin.zip`
+- GitHub releases: a mirror such as `ghfast.top` prefixed to the URL
+
+Retries are already built into `tools/build.ps1` for the three artifacts it fetches.
+
 ## Errors that will bite you
 
 | Symptom | Cause | Fix |
@@ -109,6 +186,10 @@ adb pull /sdcard/u.xml
 | Module installed but zero log lines | `/data/app/~~xxx==` path changed on reinstall, lspd's cached `apk_path` is stale | `adb reboot`; `force-stop` of the target is not enough. If it still fails, `sh /data/adb/lspd/cli modules disable <pkg>` then `enable` to make the daemon re-resolve the path |
 | `zipalign: Unable to open unsigned.apk` / `apksigner: FileNotFoundException` | step 3 or 5 failed silently | check `Get-ChildItem $base\build\dex` for `classes.dex` before continuing |
 | `control server failed: EADDRINUSE` | several Alipay processes race for 127.0.0.1:28600 | harmless — the config-file channel still works; to silence it, only start the server when `processName == packageName` |
+| `sh: /data/adb/lspd/cli: Permission denied` | after a reboot `adbd` falls back to the shell uid | `adb root` first, then re-`adb connect` |
+| `ls: /data/data/<pkg>/shared_prefs/…: Permission denied` | same cause — reading app-private files as shell | `adb root` |
+| `java.io.IOException: error=13, Permission denied` when the spoofer starts | **root was never granted to that app** in the root manager | KernelSU/APatch/Magisk → App Profile → superuser ON; this is the silent-failure mode described in [../third-party/README.md](../third-party/README.md) |
+| `adb shell logcat -d \| grep -iE 'a\|b'` occasionally `Segmentation fault` | device-side busybox/toybox `grep` chokes on long `-iE` alternations | split into separate `grep` calls, or push a small shell script and run it |
 
 ## Verifying a build
 

@@ -46,6 +46,21 @@ $env:ANDROID_HOME = "C:\path\to\Android\Sdk"    # or write sdk.dir into local.pr
 > so a key registered against release will make a debug build show a **black map**.
 > See §3.
 
+### Passing version properties from PowerShell
+
+`-PappVersionName=1.35.1` unquoted gets split at the dot and Gradle reports
+`Task '.35.1' not found`. Use the environment variables the build also reads:
+
+```powershell
+$env:APP_VERSION_NAME = '1.35.1'
+$env:APP_VERSION_CODE = '50'
+.\gradlew.bat assembleRelease
+```
+
+Other Windows build traps — curl revocation check (`--ssl-no-revoke`), SDK package
+ids with a minor version (`platforms;android-37.2`), GitHub transfer resets — are
+in [../../docs/BUILDING.md](../../docs/BUILDING.md#build-chain-traps-on-windows).
+
 If the Tencent mirror is unreachable, change `distributionUrl` in
 `gradle\wrapper\gradle-wrapper.properties` to the official
 `https://services.gradle.org/distributions/gradle-8.13-bin.zip`.

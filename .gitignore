@@ -41,3 +41,7 @@ __pycache__/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# local-only debug/fix reports (kept out of the repository on purpose)
+FIX.md
+DEBUG.md
